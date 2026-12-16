@@ -1,6 +1,6 @@
 # ROADMAP: Stellar account fixtures
 
-Last updated: 2026-12-16 19:24Z (pin capture network and sidecar boundaries)
+Last updated: 2026-12-16 18:54Z (pin capture constants and redirect boundaries)
 
 A corpus of public Stellar account reads, their provenance, and the validator that keeps
 the provenance honest. Nothing here is a claim about whether an account is well
@@ -178,10 +178,10 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 - [x] **2.49** Pin the branch of `validate()` that the CLI's own guard hides: a temporary root with no `fixtures/` returns one structured problem ending in `fixtures: no readable fixtures directory`. S. Deps: 2.35. Done when: `tests/test_validate_missing_fixtures.py` drives that root and asserts the single problem. **Issue:** #67. (done 2026-11-25: the problem names `fixtures/` once instead of escaping as a traceback, verified by the new test.)
 - [x] **2.50** Pin that `check_root` reads only the networks the corpus declares: an unparseable `corpus/root-orphan.json` beside valid fixtures is never opened. S. Deps: 2.35. Done when: a scratch corpus with an orphan root validates clean, and a malformed root for a declared network still reports. **Issue:** #68. (done 2026-11-25: `tests/test_validate_orphan_root.py` pins both halves, so a future change that reads every file in `corpus/` fails the test.)
 - [x] **2.51** Add a relative link and heading anchor checker for documentation files in `scripts/check_docs_links.py` with subprocess tests in `tests/test_docs_link_check.py`. M. Deps: none. Done when: `scripts/check_docs_links.py` verifies relative markdown links and anchor fragments across `README.md`, `CONTRIBUTING.md`, `SCHEMA.md`, and `docs/`, exits 1 on broken targets, and `tests/test_docs_link_check.py` passes as a subprocess suite. **Issue:** #104. (done 2026-11-26 02:12: added `scripts/check_docs_links.py` and `tests/test_docs_link_check.py`; verified existing documentation relative links resolve cleanly.)
-- [x] **2.52** Pin `NoRedirect` boundary behaviour in `tests/test_tools_capturepy_noredirect.py`. S. Deps: none. Done when: redirect codes and handler type are asserted. **Issue:** #258. (done 2026-12-16: `tests/test_tools_capturepy_noredirect.py` pins redirect refusal.)
-- [x] **2.53** Pin `fetch` boundary behaviour in `tests/test_tools_capturepy_fetch.py`. S. Deps: none. Done when: headers, cap refusal, 4xx refusal and retry schedule are asserted. **Issue:** #261. (done 2026-12-16: `tests/test_tools_capturepy_fetch.py` pins fetch behaviour.)
-- [x] **2.54** Pin `verify_network` boundary behaviour in `tests/test_tools_capturepy_verify_network.py`. S. Deps: none. Done when: version selection, unknown fallback and refusals are asserted. **Issue:** #262. (done 2026-12-16: `tests/test_tools_capturepy_verify_network.py` pins root verification.)
-- [x] **2.55** Pin `sidecar` boundary behaviour in `tests/test_tools_capturepy_sidecar.py`. S. Deps: none. Done when: fields, sorted shapes, escaping and scenario refusal are asserted. **Issue:** #264. (done 2026-12-16: `tests/test_tools_capturepy_sidecar.py` pins sidecar rendering.)
+- [x] **2.52** Pin `ID_SHAPE` boundary behaviour in `tests/test_tools_capturepy_id_shape.py`. S. Deps: none. Done when: accepted and refused ids are asserted. **Issue:** #256. (done 2026-12-16: `tests/test_tools_capturepy_id_shape.py` pins the kebab-case pattern.)
+- [x] **2.53** Pin `Refused` boundary behaviour in `tests/test_tools_capturepy_refused.py`. S. Deps: none. Done when: exception type and message are asserted. **Issue:** #257. (done 2026-12-16: `tests/test_tools_capturepy_refused.py` pins the refusal exception.)
+- [x] **2.54** Pin `redirect_request` boundary behaviour in `tests/test_tools_capturepy_redirect_request.py`. S. Deps: none. Done when: redirect refusal message and status are asserted. **Issue:** #259. (done 2026-12-16: `tests/test_tools_capturepy_redirect_request.py` pins the redirect refusal.)
+- [x] **2.55** Pin `OPENER` boundary behaviour in `tests/test_tools_capturepy_opener.py`. S. Deps: none. Done when: handler composition and redirect refusal are asserted. **Issue:** #260. (done 2026-12-16: `tests/test_tools_capturepy_opener.py` pins the opener.)
 
 ### Phase 3: Consumer contract
 
@@ -205,7 +205,7 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 ## 7. Changelog
 
 | When | What | Tasks |
-| 2026-12-16 19:24 | Tasks 2.52 to 2.55 (closing #258, #261, #262, #264): pin `NoRedirect`, `fetch`, `verify_network` and `sidecar` boundaries in focused tests. | 2.52, 2.53, 2.54, 2.55 |
+| 2026-12-16 18:54 | Tasks 2.52 to 2.55 (closing #256, #257, #259, #260): pin `ID_SHAPE`, `Refused`, `NoRedirect.redirect_request` and `OPENER` boundaries in focused tests. | 2.52, 2.53, 2.54, 2.55 |
 | 2026-11-26 02:12 | Task 2.51 (closing #104): add `scripts/check_docs_links.py` to verify relative markdown links and heading anchors across `README.md`, `CONTRIBUTING.md`, `SCHEMA.md`, and `docs/`, plus subprocess tests in `tests/test_docs_link_check.py`, and regenerate README metrics and badges via `scripts/sync_readme.py`. Issue #6 (Gate G5) stays unticked because external consumer CI proof in Gauge or Airlock cannot be created inside this repository. | 2.51 |
 | 2026-11-25 10:15 | Repair the duplicated roadmap tail that the 2.54 merge appended: conflict markers, a second copy of Phase 3, the decision log and the changelog, and tasks 2.39 to 2.42 repeated as 2.48 to 2.52. Phase 2 is one numbered run from 2.1 to 2.50, the changelog references point at the tasks they describe, and `tests/test_roadmap_task_guard.py` fails when a merge drops task lines, reuses a number or names a task the list does not contain. |
 | 2026-11-25 09:31 | Task 2.50 (closing #68) pins the scope of `check_root`: an unparseable `corpus/root-orphan.json` alongside valid fixtures produces no problem and is not opened, while the declared networks' root documents and sidecars are read. A third case retires every testnet fixture and shows that a malformed `root-testnet.json` is then left untouched, which is the design implication for network cleanups. `check_root`, network discovery and the shipped `corpus/` are unchanged. README metrics and badge data were regenerated for the three added cases. Verified locally: `python3 validate.py`, both unittest suites, `ruff check .`, `ruff format --check .`, `mypy`, `roadmap_progress.py --check` and `sync_readme.py --check` all exit 0. | 2.44 |
@@ -253,5 +253,3 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 | 2026-12-09 22:40 | ci: add the supply-chain malware scan gate. It scans every tracked file for the PolinRider indicators (invisible Unicode, decode-and-eval loaders, install-hook droppers, VS Code auto-run tasks, credential harvesting and exfiltration endpoints) plus risky workflow triggers, and runs OSV-Scanner over the lockfiles. The workflow runs on `pull_request` and on `push` to `main` with a read-only token, so a pull request under scan cannot reach secrets. | none ticked |
 |---|---|---|
 
-
-<!-- updated -->
